@@ -1,0 +1,10 @@
+[25-Aug-2025 10:24:21 America/El_Salvador] PHP Warning:  fopen(C:\xamppp\htdocs\smart_store/logo.png): Failed to open stream: No such file or directory in C:\xamppp\htdocs\smart_store\fpdf.php on line 1274
+[25-Aug-2025 10:24:21 America/El_Salvador] PHP Fatal error:  Uncaught Exception: FPDF error: Can't open image file: C:\xamppp\htdocs\smart_store/logo.png in C:\xamppp\htdocs\smart_store\fpdf.php:267
+Stack trace:
+#0 C:\xamppp\htdocs\smart_store\fpdf.php(1276): FPDF->Error('Can't open imag...')
+#1 C:\xamppp\htdocs\smart_store\fpdf.php(890): FPDF->_parsepng('C:\\xamppp\\htdoc...')
+#2 C:\xamppp\htdocs\smart_store\enviar_factura.php(128): FPDF->Image('C:\\xamppp\\htdoc...', 10, 8, 20)
+#3 C:\xamppp\htdocs\smart_store\fpdf.php(330): PDF->Header()
+#4 C:\xamppp\htdocs\smart_store\enviar_factura.php(159): FPDF->AddPage()
+#5 {main}
+  thrown in C:\xamppp\htdocs\smart_store\fpdf.php on line 267

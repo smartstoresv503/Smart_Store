@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carrito de Compras</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            color: #1d3557;
+            background: #e6ffe6;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #1d3557;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #1d3557;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+            word-wrap: break-word;
+            color: #1d3557;
+            font-size: 1em;
+            max-width: 200px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 80px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .acciones button {
+
+
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+
+        }
+
+        .acciones {
+            display: grid;
+            place-items: center;
+            /* centra horizontal y vertical */
+            gap: 5px;
+        }
+
+
+
+        .acciones span {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #1d3557;
+            width: 40px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .acciones button.restar {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .acciones button.restar:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .acciones button.sumar {
+            background: #27ae60;
+            color: white;
+        }
+
+        .acciones button.sumar:hover {
+            background: #1e8449;
+            transform: scale(1.1);
+        }
+
+        .delete-btn {
+            background: none;
+            color: red;
+            font-weight: bold;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-finalizar {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #27ae60;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-finalizar:hover {
+            background: #1e8449;
+            transform: scale(1.05);
+        }
+
+        .container-botones {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        .container-botones a {
+            text-decoration: none;
+            color: #1d3557;
+        }
+
+        .container-botones a:hover {
+            color: #145a32;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #e6ffe6;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+            max-width: 400px;
+            width: 80%;
+            color: #1d3557;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 15px;
+            color: #145a32;
+        }
+
+        .modal-content button {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background: #1e8449;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 Carrito de Compras</h1>
+
+    <table id="tabla-carrito">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre / Descripción</th>
+                <th>Precio Unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2 id="total">Total: $0.00</h2>
+
+    <div class="container-botones">
+        <a href="productos.html">← Seguir comprando</a>
+        <a href="#" class="btn-finalizar" onclick="finalizarCompra()">Finalizar compra</a>
+    </div>
+
+    <!-- MODAL NO PRODUCTOS -->
+    <div id="modalNoProductos" class="modal">
+        <div class="modal-content">
+            <h3>No hay productos disponibles</h3>
+            <p>Por favor, vuelve más tarde o contacta con soporte.</p>
+            <button onclick="cerrarModalNoProductos()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- MODAL LIMITE STOCK -->
+    <div id="modalLimiteStock" class="modal">
+        <div class="modal-content">
+            <h3 id="mensajeLimiteStock"></h3>
+            <button onclick="cerrarModalLimiteStock()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        let cantidades = JSON.parse(localStorage.getItem('cantidades')) || {};
+        let productosData = {};
+
+        function formatPrice(n) {
+            return Number(n || 0).toFixed(2);
+        }
+
+        function cargarProductos() {
+            fetch('productos.php')
+                .then(res => res.json())
+                .then(data => {
+                    if (!data || data.length === 0) {
+                        document.getElementById("modalNoProductos").style.display = "flex";
+                        return;
+                    }
+                    data.forEach(p => {
+                        const id = p.id ?? p.id_producto;
+                        productosData[id] = {
+                            nombre: p.nombre ?? p.nombre_prod ?? 'Sin nombre',
+                            descripcion: p.descripcion ?? '',
+                            precio: Number(p.precio ?? p.precio_venta ?? 0),
+                            stock: Number(p.stock ?? 0),
+                            img: p.img ?? p.imagen ?? `img/productos/${id}.jpg`
+                        };
+                    });
+                    sincronizarCarrito();
+                    actualizarCarrito();
+                })
+                .catch(err => console.error("Error cargando productos.php:", err));
+        }
+
+        function sincronizarCarrito() {
+            carrito = carrito.map(item => {
+                const id = item.id;
+                const prod = productosData[id];
+                if (!prod) return null;
+                return {
+                    id: id,
+                    nombre: prod.nombre,
+                    descripcion: prod.descripcion,
+                    precio: prod.precio,
+                    cantidad: Math.min(Number(item.cantidad || 1), prod.stock),
+                    img: prod.img,
+                    stock: prod.stock
+                };
+            }).filter(item => item !== null);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+
+        function actualizarCarrito() {
+            const tbody = document.querySelector("#tabla-carrito tbody");
+            tbody.innerHTML = "";
+            let total = 0;
+            if (carrito.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No hay productos en el carrito.</td></tr>`;
+                document.getElementById("total").textContent = "Total: $0.00";
+            } else {
+                carrito.forEach((item, index) => {
+                    const cantidad = Number(item.cantidad || 1);
+                    const subtotal = item.precio * cantidad;
+                    total += subtotal;
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><img src="${item.img}" alt="${item.nombre}"></td>
+                        <td>${item.nombre} ${item.descripcion}</td>
+                        <td>$${formatPrice(item.precio)}</td>
+                        <td class="acciones">
+                          <button class="restar" onclick="cambiarCantidad(${index}, -1)">−</button>
+                          <span>${cantidad}</span>
+                          <button class="sumar" onclick="cambiarCantidad(${index}, 1)">+</button>
+                        </td>
+                        <td>$${formatPrice(subtotal)}</td>
+                        <td><button class="delete-btn" onclick="eliminarProducto(${index})">X</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+            document.getElementById("total").textContent = `Total: $${formatPrice(total)}`;
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            localStorage.setItem('cantidades', JSON.stringify(cantidades));
+        }
+
+        function cambiarCantidad(i, delta) {
+            if (carrito[i]) {
+                const stock = carrito[i].stock ?? Infinity;
+                let nuevaCantidad = (Number(carrito[i].cantidad) || 1) + delta;
+                if (nuevaCantidad > stock) {
+                    mostrarModalLimiteStock(`Solo hay ${stock} unidad(es) disponibles de este producto.`);
+                    nuevaCantidad = stock;
+                }
+                if (nuevaCantidad <= 0) {
+                    eliminarProducto(i);
+                } else {
+                    carrito[i].cantidad = nuevaCantidad;
+                }
+                actualizarCarrito();
+            }
+        }
+
+        function eliminarProducto(i) {
+            const id = carrito[i].id;
+            carrito.splice(i, 1);
+            cantidades[id] = 1;
+            actualizarCarrito();
+        }
+
+        function finalizarCompra() {
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            localStorage.setItem('cantidades', JSON.stringify(cantidades));
+            window.location.href = 'formulario.html';
+        }
+
+        function cerrarModalNoProductos() {
+            document.getElementById("modalNoProductos").style.display = "none";
+        }
+
+        function mostrarModalLimiteStock(mensaje) {
+            const modal = document.getElementById('modalLimiteStock');
+            const mensajeElemento = document.getElementById('mensajeLimiteStock');
+            mensajeElemento.textContent = mensaje;
+            modal.style.display = 'flex';
+        }
+
+        function cerrarModalLimiteStock() {
+            document.getElementById('modalLimiteStock').style.display = 'none';
+        }
+
+        window.addEventListener('storage', e => {
+            if (e.key === 'carrito' || e.key === 'cantidades') {
+                carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+                cantidades = JSON.parse(localStorage.getItem('cantidades')) || {};
+                actualizarCarrito();
+            }
+        });
+
+        cargarProductos();
+    </script>
+
+</body>
+
+</html>

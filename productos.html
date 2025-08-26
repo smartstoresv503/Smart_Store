@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Productos | Smart Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ====== Buscador ====== */
+        /* ====== Buscador principal ====== */
+        #buscador-principal {
+            display: flex;
+            /* Usa flexbox para alinear input y botón */
+            justify-content: center;
+            /* Centra horizontalmente */
+            align-items: center;
+            /* Centra verticalmente */
+            margin: 30px auto;
+            /* Margen superior e inferior, centrado horizontal */
+            max-width: 600px;
+            /* Ancho máximo del buscador */
+            background: #f9f9f9;
+            /* Color de fondo */
+            padding: 8px 15px;
+            /* Espacio interno */
+            border-radius: 30px;
+            /* Bordes redondeados */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            /* Sombra suave */
+        }
+
+        /* Input de búsqueda */
+        #buscador {
+            flex: 1;
+            /* Ocupa todo el espacio disponible */
+            border: none;
+            /* Sin borde */
+            outline: none;
+            /* Sin contorno al hacer foco */
+            font-size: 1rem;
+            /* Tamaño de texto */
+            background: transparent;
+            /* Fondo transparente */
+            color: #2c3e13;
+            /* Color de texto */
+            padding: 8px 12px;
+            /* Espacio interno */
+        }
+
+        /* Placeholder del input */
+        #buscador::placeholder {
+            color: #7a9a64;
+            /* Color del texto de ejemplo */
+            font-style: italic;
+            /* Texto en cursiva */
+        }
+
+        /* Botón de búsqueda */
+        #btn-buscar {
+            background: none;
+            /* Sin fondo */
+            border: none;
+            /* Sin borde */
+            cursor: pointer;
+            /* Cursor tipo puntero */
+            padding: 8px;
+            /* Espacio interno */
+        }
+
+        /* Icono dentro del botón */
+        #btn-buscar svg {
+            width: 20px;
+            /* Ancho del icono */
+            height: 20px;
+            /* Alto del icono */
+            stroke: #27ae5f;
+            /* Color del borde del icono */
+            transition: stroke 0.3s ease;
+            /* Animación suave al cambiar color */
+        }
+
+        #btn-buscar:hover svg {
+            stroke: #1e8449;
+            /* Color al pasar el cursor */
+        }
+
+        /* ====== Sección de productos ====== */
+        .productos-section {
+            margin-bottom: 60px;
+            /* Espacio inferior */
+            text-align: center;
+            /* Centrar contenido */
+        }
+
+        /* Título de sección */
+        .productos-section h2 {
+            font-size: 1.8rem;
+            /* Tamaño de letra */
+            margin-bottom: 20px;
+            /* Separación inferior */
+            color: #14532d;
+            /* Color del texto */
+            border-bottom: 2px solid #b9cc3c;
+            /* Línea decorativa */
+            display: inline-block;
+            /* Para ajustar el borde al contenido */
+            padding-bottom: 5px;
+            /* Espaciado inferior */
+            transition: transform 0.3s ease;
+            /* Animación al hacer hover */
+        }
+
+        .productos-section h2:hover {
+            transform: scale(1.05);
+            /* Agranda el título al pasar el cursor */
+        }
+
+        /* Contenedor de productos */
+        .productos {
+            display: grid;
+            /* Layout en cuadrícula */
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            /* Columnas adaptables */
+            gap: 30px;
+            /* Espacio entre productos */
+            padding: 0 15px;
+            /* Espacio horizontal */
+        }
+
+        /* Tarjeta de producto */
+        .producto {
+            background: #fff;
+            /* Fondo blanco */
+            border: 1px solid #b8ff6c;
+            /* Borde verde */
+            border-radius: 10px;
+            /* Bordes redondeados */
+            padding: 10px;
+            /* Espacio interno */
+            width: 230px;
+            /* Ancho fijo */
+            height: 380px;
+            /* Alto fijo */
+            margin: auto;
+            /* Centrado horizontal */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            /* Sombra ligera */
+            display: flex;
+            /* Flexbox para organizar elementos internos */
+            flex-direction: column;
+            /* Distribuye elementos en columna */
+            align-items: center;
+            /* Centrado horizontal */
+            justify-content: space-between;
+            /* Espacio entre elementos verticalmente */
+            transition: transform 0.3s ease;
+            /* Animación al hover */
+        }
+
+        /* Imagen del producto */
+        .producto img {
+            max-width: 100%;
+            /* No sobresale del contenedor */
+            height: 150px;
+            /* Alto fijo */
+            object-fit: contain;
+            /* Ajusta la imagen sin deformar */
+            margin-bottom: 10px;
+            /* Espacio inferior */
+        }
+
+        /* Hover sobre tarjeta */
+        .producto:hover {
+            transform: translateY(-5px);
+            /* Se eleva ligeramente */
+        }
+
+        /* Nombre del producto */
+        .producto h4 {
+            font-size: 1rem;
+            color: #2c3e13;
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        /* Descripción */
+        .producto p.desc {
+            font-size: 0.85rem;
+            color: #555;
+            margin: 0 0 5px 0;
+            text-align: center;
+        }
+
+        /* Precio */
+        .producto span {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #88f44a;
+        }
+
+        /* Controles de cantidad */
+        .cantidad {
+            display: flex;
+            /* Flex horizontal */
+            align-items: center;
+            /* Centrado vertical */
+            gap: 10px;
+            /* Separación entre botones y número */
+            margin-bottom: 10px;
+        }
+
+        /* Botones sumar/restar */
+        .btn-cantidad {
+            font-size: 1rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-restar {
+            background-color: #e74c3c;
+            /* Rojo */
+            color: white;
+        }
+
+        .btn-sumar {
+            background-color: #73d238;
+            /* Verde */
+            color: white;
+        }
+
+        /* Botón “Agregar al carrito” */
+        .btn-1 {
+            background-color: #b9cc3c;
+            /* Verde */
+            border: none;
+            color: #2c3e13;
+            padding: 8px 0;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            /* Inicialmente oculto */
+        }
+
+        .btn-1:hover {
+            background-color: #9aaa2f00;
+            /* Cambio al hover */
+        }
+
+        /* Número de cantidad */
+        .num-cantidad {
+            font-size: 1rem;
+            font-weight: bold;
+            width: 30px;
+            text-align: center;
+            color: #a1f776;
+            /* Color del número */
+            border: 2px solid #b08c1500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0);
+        }
+
+        /* Mensaje cuando no hay resultados */
+        #mensaje-no-resultados {
+            text-align: center;
+            color: #555;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* ====== Alerta de stock ====== */
+        #alert-stock {
+            position: fixed;
+            /* Fijo en pantalla */
+            top: 50%;
+            /* Centrado vertical */
+            left: 50%;
+            /* Centrado horizontal */
+            transform: translate(-50%, -50%);
+            /* Centrado exacto */
+            background: #fff;
+            color: #333;
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 9999;
+            /* Encima de todo */
+            display: none;
+            /* Oculto hasta activarse */
+        }
+
+        #alert-stock button {
+            margin-top: 20px;
+            padding: 6px 15px;
+            border: none;
+            background: #27ae5f;
+            /* Verde */
+            color: #fff;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #alert-stock button:hover {
+            background: #1e8449;
+            /* Verde más oscuro al pasar cursor */
+        }
+
+        /* ====== Footer ====== */
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            background: #14532d;
+            /* Verde oscuro */
+            color: #fff;
+            text-align: center;
+        }
+
+        footer .social-icons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            /* Separación entre íconos */
+        }
+
+        footer .social-icons a img {
+            width: 36px;
+            height: 36px;
+            transition: transform 0.3s;
+            /* Animación al pasar cursor */
+        }
+
+        footer .social-icons a img:hover {
+            transform: scale(1.2);
+            /* Agranda icono */
+            filter: drop-shadow(0 0 5px #1dc49a);
+            /* Sombra brillante */
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="menu container">
+            <a href="index.html" class="logo">Smart Store</a>
+            <input type="checkbox" id="menu" />
+            <label for="menu"><img src="img/menu.png" class="menu-icono" alt="menu" /></label>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+            <div>
+                <ul>
+                    <li class="submenu">
+                        <a href="carrito.html" title="Ir al carrito">
+                            <img id="img-carrito" src="img/car.svg" alt="Carrito" />
+                            <span id="contador-carrito">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="buscador-principal">
+            <input type="text" id="buscador" placeholder="Buscar productos..." aria-label="Buscar productos" />
+            <button id="btn-buscar" aria-label="Buscar productos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+        <div id="contenedor-productos"></div>
+        <p id="mensaje-no-resultados" style="display:none;"></p>
+    </main>
+
+    <footer>
+        <p>Smart Store &mdash; Koner</p>
+        <p>Proyecto 3: Desarrollo de Software 2025</p>
+        <p>Todos los derechos reservados &copy; 2025</p>
+        <p>¡Gracias por visitar nuestra tienda en línea! Síguenos en nuestras redes sociales</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/17KtEEZEsL/" target="_blank"><img
+                    src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com/smartstoresv503" target="_blank"><img
+                    src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@smart_storesv" target="_blank"><img
+                    src="https://cdn-icons-png.flaticon.com/512/3046/3046125.png" alt="TikTok"></a>
+            <a href="https://www.youtube.com/watch?reload=9&v=ceKAjVSquCg" target="_blank"><img
+                    src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+
+    <!-- Ventana de alerta stock -->
+    <div id="alert-stock">
+        <p>No hay stock disponible para este producto.</p>
+        <button onclick="cerrarAlertaStock()">OK</button>
+    </div>
+
+    <script>
+        const categorias = {
+            "🥤 Bebidas": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 51, 52, 54, 57, 75],
+            "🍫 Snacks / Dulces": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 53, 55, 56],
+            "🧼 Limpieza del hogar": [21, 22, 23, 24, 25, 26, 27, 28, 29, 36, 59, 60, 68, 70, 72],
+            "🧻 Higiene Personal": [30, 31, 32, 33, 34, 35, 37, 38, 58, 64, 66, 74],
+            "🛁 Cuidado Personal": [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 65, 67],
+            "🔦 Artículos Varios": [61, 62, 63, 69, 71, 73]
+        };
+
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const cantidades = {};
+        let productosData = [];
+
+        function escapeAttr(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function actualizarContadorCarrito() {
+            const contador = document.getElementById('contador-carrito');
+            const totalItems = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+            contador.textContent = totalItems;
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+        function mostrarAlertaStock() { document.getElementById('alert-stock').style.display = 'block'; }
+        function cerrarAlertaStock() { document.getElementById('alert-stock').style.display = 'none'; }
+
+        function agregarAlCarrito(producto, cantidad = 1) {
+            const prodData = productosData.find(p => String(p.id ?? p.id_producto) === String(producto.id));
+            const stock = Number(prodData?.stock ?? 10);
+
+            if (cantidad <= 0) return;
+            if (cantidad > stock) { mostrarAlertaStock(); return; }
+
+            const idx = carrito.findIndex(p => parseInt(p.id) === parseInt(producto.id));
+            if (idx >= 0) {
+                carrito[idx].cantidad = Math.min(carrito[idx].cantidad + cantidad, stock);
+            } else {
+                carrito.push({ id: producto.id, nombre: producto.nombre, precio: Number(producto.precio), img: producto.img, cantidad });
+            }
+
+            cantidades[producto.id] = 0;
+            const btnAgregar = document.querySelector(`.btn-agregar[data-id="${producto.id}"]`);
+            if (btnAgregar) btnAgregar.style.display = 'none';
+            document.getElementById(`cantidad-${producto.id}`).textContent = 0;
+            actualizarContadorCarrito();
+        }
+
+        function actualizarBotonAgregar(id) {
+            const btn = document.querySelector(`.btn-agregar[data-id="${id}"]`);
+            if (!btn) return;
+            btn.style.display = (cantidades[id] || 0) > 0 ? 'block' : 'none';
+        }
+
+        document.addEventListener('click', e => {
+            const t = e.target;
+            if (t.classList.contains('btn-sumar')) {
+                const id = t.dataset.id;
+                const prodData = productosData.find(p => String(p.id ?? p.id_producto) === id);
+                const stock = Number(prodData?.stock ?? 10);
+
+                cantidades[id] = (cantidades[id] || 0) + 1;
+                if (cantidades[id] > stock) {
+                    cantidades[id] = stock;
+                    mostrarAlertaStock();
+                }
+
+                document.getElementById(`cantidad-${id}`).textContent = cantidades[id];
+                actualizarBotonAgregar(id); // ✅ Se agrega para que aparezca el botón
+            }
+
+            if (t.classList.contains('btn-restar')) {
+                const id = t.dataset.id;
+                cantidades[id] = Math.max((cantidades[id] || 0) - 1, 0);
+                document.getElementById(`cantidad-${id}`).textContent = cantidades[id];
+                actualizarBotonAgregar(id);
+            }
+
+            if (t.classList.contains('btn-agregar')) {
+                const id = t.dataset.id;
+                const producto = productosData.find(p => String(p.id ?? p.id_producto) === id);
+                if (producto) agregarAlCarrito({
+                    id: id,
+                    nombre: producto.nombre ?? producto.nombre_prod,
+                    precio: Number(producto.precio ?? producto.precio_venta ?? 0),
+                    img: producto.img ?? `img/productos/${id}.jpg`
+                }, cantidades[id]);
+            }
+        });
+
+        function cargarProductosFiltrados() {
+            const busqueda = document.getElementById("buscador").value.trim().toLowerCase();
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = '';
+            const mensajeNoResultados = document.getElementById('mensaje-no-resultados');
+            mensajeNoResultados.style.display = 'none';
+            let productosEncontrados = false;
+
+            Object.entries(categorias).forEach(([nombreSeccion, ids]) => {
+                const productosPorCategoria = productosData.filter(p => ids.includes(parseInt(p.id ?? p.id_producto ?? -1)));
+                const filtrados = productosPorCategoria.filter(p => (p.nombre ?? p.nombre_prod ?? '').toLowerCase().includes(busqueda));
+                if (filtrados.length > 0) {
+                    productosEncontrados = true;
+                    const seccion = document.createElement('div'); seccion.classList.add('productos-section');
+                    const titulo = document.createElement('h2'); titulo.textContent = nombreSeccion; seccion.appendChild(titulo);
+                    const grid = document.createElement('div'); grid.classList.add('productos');
+
+                    filtrados.forEach(prod => {
+                        const prodId = String(prod.id ?? prod.id_producto ?? '');
+                        const nombre = prod.nombre ?? prod.nombre_prod ?? 'Sin nombre';
+                        const descripcion = prod.descripcion ?? '';
+                        const precioRaw = prod.precio ?? prod.precio_venta ?? 0;
+                        const precio = Number(String(precioRaw).replace(',', '.')) || 0;
+                        const img = prod.img ?? (`img/productos/${prodId}.jpg`);
+                        cantidades[prodId] = cantidades[prodId] || 0;
+                        const card = document.createElement('div'); card.classList.add('producto');
+                        card.innerHTML = `
+                <img src="${escapeAttr(img)}" alt="${escapeAttr(nombre)}">
+                <h4>${escapeAttr(nombre)}</h4>
+                <p class="desc">${escapeAttr(descripcion)}</p>
+                <span>$${precio.toFixed(2)}</span>
+                <div class="cantidad">
+                <button class="btn-cantidad btn-restar" data-id="${prodId}">−</button>
+                <span class="num-cantidad" id="cantidad-${prodId}">${cantidades[prodId]}</span>
+                <button class="btn-cantidad btn-sumar" data-id="${prodId}">+</button>
+                </div>
+                <button class="btn-1 btn-agregar" data-id="${prodId}" data-nombre="${escapeAttr(nombre)}" data-precio="${precio}" data-img="${escapeAttr(img)}">Agregar a carrito</button>
+                `;
+                        grid.appendChild(card);
+                    });
+                    seccion.appendChild(grid);
+                    contenedor.appendChild(seccion);
+                }
+            });
+
+            if (!productosEncontrados) {
+                mensajeNoResultados.style.display = 'block';
+                mensajeNoResultados.textContent = `No hay productos que coincidan con la búsqueda "${busqueda}".`;
+            }
+        }
+
+        document.getElementById("btn-buscar").addEventListener("click", cargarProductosFiltrados);
+        document.getElementById("buscador").addEventListener("keyup", e => { if (e.key === "Enter") cargarProductosFiltrados(); });
+
+        fetch('productos.php')
+            .then(res => res.json())
+            .then(data => { productosData = data; cargarProductosFiltrados(); })
+            .catch(err => {
+                document.getElementById('contenedor-productos').innerHTML = "<p style='text-align:center;color:#e74c3c;'>Error cargando productos.</p>";
+                console.error(err);
+            });
+
+        actualizarContadorCarrito();
+    </script>
+</body>
+
+</html>

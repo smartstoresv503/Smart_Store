@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servicios | Smart Store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* ====== Intro Servicios ====== */
+        .intro-servicios {
+            text-align: center;
+            margin: 40px auto;
+            max-width: 850px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        /* ====== Lista de Servicios ====== */
+        .servicios-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            padding: 0 15px;
+        }
+
+        /* ====== Tarjetas con animaciones ====== */
+        .servicio-card {
+            background: linear-gradient(135deg, #ffffff, #66eb8e60);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.35s ease-in-out;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Brillo animado */
+        .servicio-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(120deg,
+                    rgba(255, 255, 255, 0.4),
+                    transparent,
+                    rgba(255, 255, 255, 0.4));
+            transform: rotate(25deg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .servicio-card:hover::before {
+            opacity: 1;
+            animation: shine 1.2s linear forwards;
+        }
+
+        @keyframes shine {
+            from {
+                transform: translateX(-100%) rotate(25deg);
+            }
+
+            to {
+                transform: translateX(100%) rotate(25deg);
+            }
+        }
+
+        /* ====== Encabezados ====== */
+        .servicio-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #14532d, #22c55eee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        /* ====== Texto ====== */
+        .servicio-card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2d2d2d;
+        }
+
+        /* ====== Header ====== */
+        .header-content {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #14532dd1, #2bda17c0);
+            color: #f6f3f3;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .header-txt span {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .header-txt h1 {
+            font-size: 2.2rem;
+            margin: 15px 0;
+        }
+
+        .header-txt p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* ====== Footer ====== */
+
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            background: #14532d;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        footer .social-icons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .social-icons a img {
+            width: 36px;
+            height: 36px;
+            transition: transform 0.3s;
+        }
+
+        footer .social-icons a img:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 5px #1dc49a);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="menu container">
+            <a href="index.html" class="logo">Smart Store</a>
+            <input type="checkbox" id="menu" />
+            <label for="menu"><img src="img/menu.png" class="menu-icono" alt="menu" /></label>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html" class="active">Servicios</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div>
+                <ul>
+                    <li class="submenu">
+                        <a href="carrito.html" title="Ir al carrito">
+                            <img id="img-carrito" src="img/car.svg" alt="Carrito" />
+                            <span id="contador-carrito">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="header-content container">
+            <div class="header-txt">
+                <span>Bienvenido a Smart Store</span>
+                <h1>Servicios que marcan la diferencia</h1>
+                <p>En Smart Store nos enfocamos en ofrecerte una experiencia de compra en línea segura, rápida y
+                    confiable. Te
+                    acompañamos con atención personalizada, garantía asegurada y beneficios exclusivos para que
+                    disfrutes siempre
+                    lo mejor.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <main class="container">
+        <section class="servicios-section" aria-label="Servicios ofrecidos por Smart Store">
+
+            <div class="intro-servicios">
+                <p>
+                    En <strong>Smart Store</strong> nos enfocamos en ofrecerte una experiencia de compra en línea
+                    <strong>segura, rápida y confiable</strong>. Te acompañamos con atención personalizada, garantía
+                    asegurada y
+                    beneficios exclusivos para que disfrutes siempre lo mejor.
+                </p>
+            </div>
+
+            <div class="servicios-list">
+                <article class="servicio-card">
+                    <h3>🧑‍💻 Atención personalizada</h3>
+                    <p>Un equipo de expertos siempre disponible para guiarte en tu compra, resolver tus dudas y
+                        recomendarte los
+                        productos que mejor se adapten a tus necesidades.</p>
+                </article>
+
+                <article class="servicio-card">
+                    <h3>🛡️ Garantía y soporte</h3>
+                    <p>Todos nuestros productos cuentan con garantía asegurada. Además, ofrecemos un soporte técnico
+                        confiable
+                        para que tengas total tranquilidad después de tu compra.</p>
+                </article>
+
+                <article class="servicio-card">
+                    <h3>🎉 Promociones exclusivas</h3>
+                    <p>Accede a ofertas especiales, descuentos por temporadas y beneficios únicos al registrarte como
+                        cliente en
+                        <strong>Smart Store</strong>.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Smart Store &mdash; Koner</p>
+        <p>Proyecto 3: Desarrollo de Software 2025</p>
+        <p>Todos los derechos reservados &copy; 2025</p>
+        <p>¡Gracias por visitar nuestra tienda en línea! Síguenos en nuestras redes sociales</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/17KtEEZEsL/" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/smartstoresv503?igsh=eXJqNnN2dmJybnly" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+            </a>
+            <a href="https://www.tiktok.com/@smart_storesv?_t=ZM-8yz72ZcugUC&_r=1" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/3046/3046125.png" alt="TikTok">
+            </a>
+            <a href="https://www.youtube.com/watch?reload=9&v=ceKAjVSquCg" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Recuperar carrito desde localStorage
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+        function actualizarTotal() {
+            const total = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+            document.getElementById('contador-carrito').textContent = total;
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+
+        actualizarTotal();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+.seccion {
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.seccion h2 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    color: #333;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    background: #f9f9f9;
+    transition: 0.3s ease;
+}
+
+.producto:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.producto img {
+    max-width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.producto h4 {
+    margin: 10px 0 5px;
+    font-size: 16px;
+    color: #222;
+}
+
+.producto span {
+    color: #00a000;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.producto button,
+.btn-mas,
+.btn-menos,
+.btn-eliminar {
+    background-color: #00a000;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-mas,
+.btn-menos {
+    padding: 4px 8px;
+    background-color: #ccc;
+    color: #333;
+}
+
+.btn-eliminar {
+    background-color: red;
+}
+
+.producto button:hover,
+.btn-mas:hover,
+.btn-menos:hover,
+.btn-eliminar:hover {
+    background-color: #007f00;
+    color: white;
+}
+
+#carrito {
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #ccc;
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    z-index: 10;
+    width: 350px;
+}
+
+.submenu:hover #carrito {
+    display: block;
+}
+
+#carrito table {
+    width: 100%;
+    font-size: 14px;
+}
+
+#carrito td,
+#carrito th {
+    padding: 4px;
+    text-align: center;
+}
+
+#carrito img {
+    max-width: 40px;
+}
+
+#carrito .btn-3,
+#carrito a {
+    display: inline-block;
+    margin: 10px 5px;
+    text-decoration: none;
+    background-color: #00a000;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Correcciones generales */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding-top: 80px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    background-color: #13462E;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+.menu-icono {
+    width: 25px;
+    cursor: pointer;
+    display: none;
+}
+
+#menu {
+    display: none;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #9bce21;
+}
+
+@media (max-width: 768px) {
+    .menu-icono {
+        display: block;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #13462E;
+        display: none;
+        flex-direction: column;
+        padding: 20px 0;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #menu:checked~.navbar {
+        display: flex;
+    }
+}
